@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VAM | College Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Font + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Typed.js -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #0f2027;
+      color: white;
+    }
+
+    /* ===== NAVBAR ===== */
+    
+/* ===== NAVBAR ===== */
+nav {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid #00ffc8;
+  padding: 12px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* ❌ Ye dono hata do */
+  /* position: fixed; */
+  /* top: 0; */
+  width: 96%;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+
+
+    /* Logo */
+    .logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 30px;
+    }
+    .logo-box img {
+      width: 90px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,255,200,0.4);
+    }
+    .logo-box strong {
+      margin-top: 5px;
+      color: #00ffc8;
+      font-size: 22px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 5px #00ffc8, 0 0 10px #00ffc8;
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #00ffc8;
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Dropdown Button */
+    .dropbtn {
+      background: linear-gradient(135deg, #00ffc8, #00bfa6);
+      color: #000;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,255,200,0.3);
+    }
+    .dropbtn i {
+      margin-left: 6px;
+    }
+    .dropbtn:hover {
+      background: linear-gradient(135deg, #00bfa6, #00ffc8);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 255, 170, 0.5);
+    }
+
+    /* Dropdown Content */
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%; /* ✅ fix so it opens exactly below button */
+      left: -200px;
+      min-width: 260px;
+      background: rgba(0,0,0,0.95);
+      box-shadow: 0 6px 18px rgba(0,255,200,0.3);
+      border-radius: 8px;
+      z-index: 10000;
+      padding: 15px;
+      animation: fadeIn 0.3s ease;
+    }
+    .dropdown-content h4 {
+      margin-bottom: 10px;
+      color: #00ffc8;
+    }
+    .dropdown-content p {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #cceeee;
+      line-height: 1.5;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 8px;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+      border-radius: 6px;
+    }
+    .dropdown-content a:hover {
+      background: #00ffc8;
+      color: #000;
+    }
+    .dropdown-content form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dropdown-content input,
+    .dropdown-content textarea {
+      width: 90%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #00ffc8;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 14px;
+    }
+    .dropdown-content button {
+      background: #00ffc8;
+      color: #000;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .dropdown-content button:hover {
+      background: #00ccaa;
+      color: white;
+    }
+
+    /* Show dropdown on hover */
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: linear-gradient(120deg, #000000, #003333, #000000);
+    }
+    .hero h1 {
+      font-size: 42px;
+      color: #00ffc8;
+    }
+    .hero p {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #ccc;
+    }
+
+    /* Login Section */
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+      background: #121212;
+    }
+    .section:nth-child(even) {
+      background: #1f1f1f;
+    }
+    .section h2 {
+      color: #00ffc8;
+      margin-bottom: 20px;
+    }
+    .login-boxes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .login-card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 30px;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,255,200,0.1);
+      transition: 0.3s;
+    }
+    .login-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,255,200,0.3);
+    }
+    .login-card i {
+      font-size: 45px;
+      margin-bottom: 15px;
+      color: #00ffc8;
+    }
+    .login-card a {
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #00ffc8;
+      color: #000;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    .login-card a:hover {
+      background: #00ccaa;
+      color: #fff;
+    }
+
+    footer {
+      background: #00ffc8;
+      color: black;
+      text-align: center;
+      padding: 20px;
+    }
+    footer a {
+      color: #000;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    footer a:hover {
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+
+<!-- Navbar -->
+<nav>
+  <div class="logo-box">
+    <img src="vam logo.png" alt="VAM Logo">
+    <strong>VAM</strong>
+  </div>
+
+  <div class="nav-links">
+    <a href="#login">Login</a>
+
+    <!-- About Dropdown -->
+    <div class="dropdown">
+      <button class="dropbtn">About <i class="fas fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <h4>About VAM</h4>
+        <p>VAM is a smart College Management System that streamlines all academic and administrative tasks.</p>
+        <p>Admins can manage faculty, students, attendance, timetables, and announcements – all in one place.</p>
+        <p><strong>Developed by Vishwa</strong> | BCA Semester 5 Project</p>
+      </div>
+    </div>
+
+    <!-- Contact Dropdown -->
+    <div class="dropdown">
+      <button class="dropbtn">Contact <i class="fas fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <h4>Contact Us</h4>
+        <form action="#" method="post">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="3" placeholder="Your Message" required></textarea>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Welcome to <span id="typed"></span></h1>
+  <p>Manage your college activities smoothly and efficiently.</p>
+</section>
+
+<!-- Login -->
+<section class="section" id="login">
+  <h2>Login as</h2>
+  <div class="login-boxes">
+    <div class="login-card">
+      <i class="fas fa-user-shield"></i>
+      <h4>Admin</h4>
+      <a href="admin_login.php">Login</a>
+    </div>
+    <div class="login-card">
+      <i class="fas fa-chalkboard-teacher"></i>
+      <h4>Teacher</h4>
+      <a href="teacher_login.php">Login</a>
+    </div>
+    <div class="login-card">
+      <i class="fas fa-user-graduate"></i>
+      <h4>Student</h4>
+      <a href="student_login.php">Login</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 VAM College | Developed by Vishwa</p>
+  <p>
+    <a href="#">Privacy</a> |
+    <a href="#">Terms</a> |
+    <a href="#">Help</a>
+  </p>
+</footer>
+
+<!-- Typed.js -->
+<script>
+  var typed = new Typed("#typed", {
+    strings: ["VAM", "College Management System", "Student Portal", "Faculty Dashboard"],
+    typeSpeed: 60,
+    backSpeed: 40,
+    loop: true
+  });
+</script>
+
+</body>
+</html>
